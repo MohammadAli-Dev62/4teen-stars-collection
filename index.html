@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4Teen Stars Collection</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">4S</div>
+      <div>
+        <h1>4Teen Stars Collection</h1>
+        <p class="tagline">Ladies Clothing — Suits · Winter Dresses · Hijabs · Accessories</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="searchInput" class="search" placeholder="Search products..." />
+      <button id="adminOpen" class="btn secondary">Admin</button>
+      <button id="ordersOpen" class="btn secondary">My Orders</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <div id="categoryList" class="categories"></div>
+
+      <hr />
+
+      <h4>Sort</h4>
+      <select id="sortSel">
+        <option value="new">Newest</option>
+        <option value="price_asc">Price: Low → High</option>
+        <option value="price_desc">Price: High → Low</option>
+      </select>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div id="productCount">0 products</div>
+        <div class="small">Currency: PKR</div>
+      </div>
+
+      <section id="productsGrid" class="products-grid"></section>
+    </main>
+  </div>
+
+  <!-- Floating Cart FAB -->
+  <button id="cartFab" class="cart-fab">🛒 <span id="cartBadge">0</span></button>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Your Cart</strong>
+      <div class="drawer-actions">
+        <button id="clearCart" class="btn small secondary">Clear</button>
+        <button id="openCheckout" class="btn small primary">Checkout</button>
+      </div>
+    </div>
+    <div id="cartItemsWrap" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div>Total</div>
+      <div id="cartTotal" class="total-amount">₨0</div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal-back" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Checkout</h3>
+        <button id="checkoutClose" class="btn secondary">Close</button>
+      </div>
+
+      <form id="checkoutForm" class="form">
+        <label>Full Name (required)</label>
+        <input id="custName" required />
+
+        <label>Phone (WhatsApp - required)</label>
+        <input id="custPhone" required placeholder="03XXXXXXXXX" />
+
+        <div class="row">
+          <div class="col">
+            <label>Alternate Phone (optional)</label>
+            <input id="custAlt" />
+          </div>
+          <div class="col">
+            <label>Email (optional)</label>
+            <input id="custEmail" type="email" />
+          </div>
+        </div>
+
+        <label>City (required)</label>
+        <input id="custCity" required />
+
+        <label>Full Address (required)</label>
+        <textarea id="custAddress" rows="2" required></textarea>
+
+        <label>Notes (optional)</label>
+        <textarea id="custNotes" rows="2"></textarea>
+
+        <div class="form-actions">
+          <button type="button" id="checkoutBack" class="btn secondary">Back</button>
+          <button type="submit" class="btn primary">Send Order on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Animated Thank-you popup (user-facing) -->
+  <div id="thankyouPopup" class="thankyou-popup" aria-hidden="true">
+    <div class="popup-content">
+      <div class="popup-check">✅</div>
+      <div class="popup-text"><strong id="thankName">Thanks!</strong><div id="thankMsg">Your order is almost ready — open WhatsApp to send it.</div></div>
+      <button id="thankClose" class="btn small primary">Close</button>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal-back" aria-hidden="true">
+    <div class="modal" style="max-width:900px">
+      <div class="modal-head">
+        <h3 id="pTitle">Product</h3>
+        <button id="pClose" class="btn secondary">Close</button>
+      </div>
+      <div id="pBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-back" aria-hidden="true">
+    <div class="modal" style="max-width:900px">
+      <div class="modal-head">
+        <h3>Admin Panel</h3>
+        <button id="adminClose" class="btn secondary">Close</button>
+      </div>
+
+      <div id="adminLoginWrap" class="admin-login">
+        <label>Admin Password</label>
+        <input id="adminPassInput" type="password" placeholder="admin123" />
+        <div class="form-actions" style="margin-top:8px;justify-content:flex-end">
+          <button id="adminLoginBtn" class="btn primary">Login</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="admin-panel" style="display:none">
+        <h4>Add / Edit Product</h4>
+        <form id="productForm" class="form">
+          <div class="row">
+            <div class="col">
+              <label>Title</label>
+              <input id="prodTitle" required />
+            </div>
+            <div class="col">
+              <label>Category</label>
+              <select id="prodCategory">
+                <option>Suit</option>
+                <option>Winter Dress</option>
+                <option>Hijab</option>
+                <option>Shirt</option>
+                <option>Kurti</option>
+                <option>Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Price (PKR)</label>
+              <input id="prodPrice" type="number" required />
+            </div>
+            <div class="col">
+              <label>Quantity</label>
+              <input id="prodQty" type="number" required />
+            </div>
+          </div>
+
+          <label>Description</label>
+          <textarea id="prodDesc" rows="2"></textarea>
+
+          <label>Image URL (preferred) or Upload</label>
+          <input id="prodImgUrl" placeholder="https://..." />
+          <input id="prodImgFile" type="file" accept="image/*" />
+
+          <div class="form-actions" style="margin-top:10px;justify-content:flex-end">
+            <button type="button" id="prodClear" class="btn secondary">Clear</button>
+            <button type="submit" class="btn primary">Save Product</button>
+          </div>
+        </form>
+
+        <hr />
+
+        <h4>Existing Products</h4>
+        <div id="adminProducts"></div>
+
+        <hr />
+
+        <div class="admin-settings">
+          <div class="small">Admin Settings</div>
+          <div class="settings-right">
+            <label>Merchant WhatsApp (international, no +)</label>
+            <input id="merchantPhone" placeholder="e.g. 92300xxxxxxx" />
+
+            <label style="margin-top:8px">Admin password</label>
+            <input id="adminPassSet" placeholder="admin123" />
+
+            <div style="display:flex;justify-content:flex-end;margin-top:8px">
+              <button id="saveSettings" class="btn primary">Save Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="ordersModal" class="modal-back" aria-hidden="true">
+    <div class="modal" style="max-width:760px">
+      <div class="modal-head">
+        <h3>My Orders</h3>
+        <button id="ordersClose" class="btn secondary">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <label>Enter your WhatsApp phone to view orders placed with this browser (e.g. 03XXXXXXXXX)</label>
+        <input id="ordersPhone" placeholder="03XXXXXXXXX" />
+        <div style="display:flex;justify-content:flex-end;margin-top:8px">
+          <button id="ordersLookup" class="btn primary">Lookup</button>
+        </div>
+
+        <div id="ordersList" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">Built for <strong>4Teen Stars Collection</strong>. Orders & products saved locally and to Google Sheet (if webhook set).</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
